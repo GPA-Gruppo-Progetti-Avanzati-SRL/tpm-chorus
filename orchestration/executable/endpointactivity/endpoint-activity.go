@@ -367,7 +367,7 @@ func (a *EndpointActivity) Invoke(wfc *wfcase.WfCase, ep Endpoint, req *har.Requ
 		opts = append(opts, restclient.WithRetryWaitTime(ep.Definition.HttpClientOptions.RetryWaitTime))
 
 		log.Info().Dur("retry-max-wait-time", ep.Definition.HttpClientOptions.RetryMaxWaitTime).Str("endpoint", ep.Id).Msg(semLogContext + semLogContextOverrideOption)
-		opts = append(opts, restclient.WithRetryWaitTime(ep.Definition.HttpClientOptions.RetryMaxWaitTime))
+		opts = append(opts, restclient.WithRetryMaxWaitTime(ep.Definition.HttpClientOptions.RetryMaxWaitTime))
 
 		log.Info().Int("retry-count", ep.Definition.HttpClientOptions.RetryCount).Str("endpoint", ep.Id).Msg(semLogContext + semLogContextOverrideOption)
 		opts = append(opts, restclient.WithRetryCount(ep.Definition.HttpClientOptions.RetryCount))
