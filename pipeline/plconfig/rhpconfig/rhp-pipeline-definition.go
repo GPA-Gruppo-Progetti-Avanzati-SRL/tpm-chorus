@@ -1,6 +1,10 @@
 package rhpconfig
 
 import (
+	"os"
+	"path/filepath"
+	"strconv"
+
 	"github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-chorus/pipeline/plconfig/sinkconfig"
 	"github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-common/util"
 	"github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-common/util/fileutil"
@@ -8,9 +12,6 @@ import (
 	"github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-kafka-common/tprod"
 	"github.com/rs/zerolog/log"
 	"gopkg.in/yaml.v3"
-	"os"
-	"path/filepath"
-	"strconv"
 )
 
 const (
@@ -73,7 +74,7 @@ type RhpPipelineDefinition struct {
 	MessageProducerBufferSize    int                                       `yaml:"mp-buffer-size,omitempty" mapstructure:"mp-buffer-size,omitempty" json:"mp-buffer-size,omitempty"`
 	WorkMode                     string                                    `yaml:"work-mode,omitempty" mapstructure:"work-mode,omitempty" json:"work-mode,omitempty"`
 	NumPartitions                string                                    `yaml:"num-partitions,omitempty" mapstructure:"num-partitions,omitempty" json:"num-partitions,omitempty"`
-	OnErrors                     []tprod.OnErrorPolicy                     `yaml:"on-errors,omitempty" mapstructure:"on-errors,omitempty" json:"on-errors,omitempty"`
+	OnErrors                     []util.OnCategoryErrorPolicy              `yaml:"on-errors,omitempty" mapstructure:"on-errors,omitempty" json:"on-errors,omitempty"`
 	CommitMode                   string                                    `yaml:"commit-mode,omitempty" mapstructure:"commit-mode,omitempty" json:"commit-mode,omitempty"`
 	GroupId                      string                                    `yaml:"consumer-group-id,omitempty" mapstructure:"consumer-group-id,omitempty" json:"consumer-group-id,omitempty"`
 	ProducerId                   string                                    `yaml:"producer-tx-id,omitempty" mapstructure:"producer-tx-id,omitempty" json:"producer-tx-id,omitempty"`
@@ -150,10 +151,10 @@ func DeserializeRhpPipelineDefinitionFromYAMLFile(fn string) (RhpPipelineDefinit
 
 	if len(pl.OnErrors) == 0 {
 		log.Warn().Msg(semLogContext + " - please set OnErrors property using exit for all levels")
-		pl.OnErrors = []tprod.OnErrorPolicy{
-			{ErrLevel: tprod.OnErrorLevelSystem, Policy: tprod.OnErrorExit},
-			{ErrLevel: tprod.OnErrorLevelFatal, Policy: tprod.OnErrorExit},
-			{ErrLevel: tprod.OnErrorLevelError, Policy: tprod.OnErrorExit},
+		pl.OnErrors = []util.OnCategoryErrorPolicy{
+			{Category: util.ErrorCategorySystem, Policy: tprod.OnErrorExit},
+			{Category: util.ErrorCategoryFatal, Policy: tprod.OnErrorExit},
+			{Category: util.ErrorCategoryError, Policy: tprod.OnErrorExit},
 		}
 	}
 

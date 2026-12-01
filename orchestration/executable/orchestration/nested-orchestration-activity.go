@@ -159,7 +159,7 @@ func (a *NestedOrchestrationActivity) Execute(wfc *wfcase.WfCase) error {
 
 	if err != nil {
 		st = http.StatusInternalServerError
-		var smpErr *smperror.SymphonyError
+		var smpErr *smperror.WfError
 		if errors.As(err, &smpErr) {
 			st = smpErr.StatusCode
 		}
@@ -238,7 +238,7 @@ func (a *NestedOrchestrationActivity) executeNestedOrchestration(wfc *wfcase.WfC
 }
 
 func produceNestedActivityErrorResponse(err error) (int, string, []byte) {
-	var exeErr *smperror.SymphonyError
+	var exeErr *smperror.WfError
 	ok := errors.As(err, &exeErr)
 
 	if !ok {

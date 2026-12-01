@@ -354,7 +354,7 @@ func (a *LoopActivity) Execute(wfc *wfcase.WfCase) error {
 		st = http.StatusOK
 		if err != nil {
 			st = http.StatusInternalServerError
-			var smpErr *smperror.SymphonyError
+			var smpErr *smperror.WfError
 			if errors.As(err, &smpErr) {
 				st = smpErr.StatusCode
 			}
@@ -449,7 +449,7 @@ func (a *LoopActivity) executeNestedOrchestration(wfc *wfcase.WfCase) error {
 }
 
 func produceLoopActivityErrorResponse(err error) (int, string, []byte) {
-	var exeErr *smperror.SymphonyError
+	var exeErr *smperror.WfError
 	ok := errors.As(err, &exeErr)
 
 	if !ok {

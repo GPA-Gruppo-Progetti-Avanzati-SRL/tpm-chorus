@@ -5,6 +5,9 @@ import (
 	_ "embed"
 	"encoding/json"
 	"errors"
+	"net/http"
+	"testing"
+
 	"github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-chorus/constants"
 	"github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-chorus/orchestration/config"
 	"github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-chorus/orchestration/config/repo"
@@ -16,8 +19,6 @@ import (
 	"github.com/opentracing/opentracing-go"
 	"github.com/rs/zerolog/log"
 	"github.com/stretchr/testify/require"
-	"net/http"
-	"testing"
 )
 
 //go:embed movies-sample.json
@@ -129,7 +130,7 @@ func TestExecuteMoviesOrchestration(t *testing.T) {
 }
 
 func produceErrorResponse(err error) (int, string, []byte) {
-	var exeErr *smperror.SymphonyError
+	var exeErr *smperror.WfError
 	ok := errors.As(err, &exeErr)
 
 	if !ok {
