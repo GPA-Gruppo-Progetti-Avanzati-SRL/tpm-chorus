@@ -79,6 +79,7 @@ func WithError(err error) Option {
 			e.Step = smpErr.Step
 			e.Message = smpErr.Message
 			e.Description = smpErr.Description
+			e.Category = smpErr.Category
 		} else {
 			e.Message = err.Error()
 		}

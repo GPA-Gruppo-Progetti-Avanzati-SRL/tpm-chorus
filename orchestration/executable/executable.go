@@ -209,7 +209,11 @@ func (a *Activity) ProcessResponseActionByStatusCode(
 	transformId, err := a.ChooseTransformation(srcWfc, act.Transforms)
 	if err != nil {
 		log.Error().Err(err).Str("ctx", stepName).Str("request-id", srcWfc.GetRequestId()).Msg("processResponseAction: error in selecting transformation")
-		return 500, smperror.NewExecutableError(smperror.WithErrorStatusCode(500), smperror.WithErrorAmbit(ambitName), smperror.WithStep(stepName), smperror.WithCode("500"), smperror.WithErrorMessage("error selecting transformation"), smperror.WithDescription(err.Error()))
+		return 500, smperror.NewExecutableError(
+			smperror.WithErrorStatusCode(500), smperror.WithErrorAmbit(ambitName),
+			smperror.WithStep(stepName), smperror.WithCode("500"),
+			smperror.WithErrorMessage("error selecting transformation"),
+			smperror.WithDescription(err.Error()))
 	}
 
 	//contextReference := wfcase.ResolverContextReference{Name: a.Name(), UseResponse: true}
@@ -218,7 +222,11 @@ func (a *Activity) ProcessResponseActionByStatusCode(
 		err = destWfc.SetVarsFromCase(srcWfc, contextReference, act.ProcessVars, transformId, ignoreNonJSONResponseContent)
 		if err != nil {
 			log.Error().Err(err).Str("ctx", stepName).Str("request-id", srcWfc.GetRequestId()).Msg("processResponseAction: error in setting variables")
-			return 500, smperror.NewExecutableError(smperror.WithErrorStatusCode(500), smperror.WithErrorAmbit(ambitName), smperror.WithStep(stepName), smperror.WithCode("500"), smperror.WithErrorMessage("error processing response body"), smperror.WithDescription(err.Error()))
+			return 500, smperror.NewExecutableError(
+				smperror.WithErrorStatusCode(500), smperror.WithErrorAmbit(ambitName),
+				smperror.WithStep(stepName), smperror.WithCode("500"),
+				smperror.WithErrorMessage("error processing response body"),
+				smperror.WithDescription(err.Error()))
 		}
 	}
 
@@ -243,9 +251,16 @@ func (a *Activity) ProcessResponseActionByStatusCode(
 		m, err := srcWfc.ResolveStrings(contextReference, []string{e.Code, e.Message, e.Description, step}, "", ignoreNonJSONResponseContent)
 		if err != nil {
 			log.Error().Err(err).Msgf("error resolving values %s, %s and %s", e.Code, e.Message, e.Description)
-			return 500, smperror.NewExecutableError(smperror.WithErrorStatusCode(500), smperror.WithErrorAmbit(ambit), smperror.WithStep(step), smperror.WithCode(e.Code), smperror.WithErrorMessage(e.Message), smperror.WithDescription(err.Error()))
+			return 500, smperror.NewExecutableError(
+				smperror.WithErrorStatusCode(500), smperror.WithErrorAmbit(ambit),
+				smperror.WithStep(step), smperror.WithCode(e.Code),
+				smperror.WithErrorMessage(e.Message),
+				smperror.WithDescription(err.Error()), smperror.WithCategory(e.ErrorLevel))
 		}
-		return statusCode, smperror.NewExecutableError(smperror.WithErrorStatusCode(statusCode), smperror.WithErrorAmbit(ambit), smperror.WithStep(m[3]), smperror.WithCode(m[0]), smperror.WithErrorMessage(m[1]), smperror.WithDescription(m[2]), smperror.WithCategory(e.ErrorLevel))
+		return statusCode, smperror.NewExecutableError(
+			smperror.WithErrorStatusCode(statusCode), smperror.WithErrorAmbit(ambit),
+			smperror.WithStep(m[3]), smperror.WithCode(m[0]), smperror.WithErrorMessage(m[1]),
+			smperror.WithDescription(m[2]), smperror.WithCategory(e.ErrorLevel))
 	}
 
 	return 0, nil

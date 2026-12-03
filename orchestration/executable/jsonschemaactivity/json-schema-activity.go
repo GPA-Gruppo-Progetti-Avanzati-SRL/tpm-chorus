@@ -3,6 +3,9 @@ package jsonschemaactivity
 import (
 	"errors"
 	"fmt"
+	"net/http"
+	"time"
+
 	"github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-chorus/constants"
 	"github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-chorus/orchestration/config"
 	"github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-chorus/orchestration/executable"
@@ -12,8 +15,6 @@ import (
 	"github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-http-archive/har"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/rs/zerolog/log"
-	"net/http"
-	"time"
 )
 
 type JsonSchemaActivity struct {
@@ -153,7 +154,8 @@ func (a *JsonSchemaActivity) Invoke(wfc *wfcase.WfCase, expressionCtx wfcase.Har
 			var r *har.Response
 			var schError jsonschemaregistry.SchemaError
 			if errors.As(err, &schError) {
-				r = har.NewResponse(http.StatusInternalServerError, http.StatusText(http.StatusInternalServerError), constants.ContentTypeApplicationJson, []byte(schError.ToJson()), nil)
+				r = har.NewResponse(
+					http.StatusUnprocessableEntity, http.StatusText(http.StatusUnprocessableEntity), constants.ContentTypeApplicationJson, []byte(schError.ToJson()), nil)
 			} else {
 				r = har.NewResponse(http.StatusInternalServerError, http.StatusText(http.StatusInternalServerError), "text/plain", []byte(err.Error()), nil)
 				log.Warn().Err(errors.New("non validation schema error")).Msg(semLogContext)

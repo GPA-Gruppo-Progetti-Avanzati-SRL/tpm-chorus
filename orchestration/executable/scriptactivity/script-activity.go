@@ -300,7 +300,11 @@ func (a *ScriptActivity) processResponseActions(
 	evaluator, err := wfc.GetEvaluatorByHarEntryReference(wfcase.HarEntryReference{Name: a.Name(), UseResponse: true}, true, "", true)
 	if err != nil {
 		log.Error().Err(err).Str("ctx", stepName).Msg(semLogContext)
-		return 500, smperror.NewExecutableError(smperror.WithErrorStatusCode(500), smperror.WithErrorAmbit(ambitName), smperror.WithStep(stepName), smperror.WithCode("500"), smperror.WithErrorMessage("error selecting transformation"), smperror.WithDescription(err.Error()))
+		return 500, smperror.NewExecutableError(
+			smperror.WithErrorStatusCode(500), smperror.WithErrorAmbit(ambitName),
+			smperror.WithStep(stepName), smperror.WithCode("500"),
+			smperror.WithErrorMessage("error selecting transformation"),
+			smperror.WithDescription(err.Error()))
 	}
 
 	if len(act.ProcessVars) > 0 {
@@ -315,13 +319,21 @@ func (a *ScriptActivity) processResponseActions(
 				val, err := evaluator.InterpolateAndEval(v.Value)
 				if err != nil {
 					log.Error().Err(err).Msg(semLogContext)
-					return 500, smperror.NewExecutableError(smperror.WithErrorStatusCode(500), smperror.WithErrorAmbit(ambitName), smperror.WithStep(stepName), smperror.WithCode("500"), smperror.WithErrorMessage("error selecting transformation"), smperror.WithDescription(err.Error()))
+					return 500, smperror.NewExecutableError(
+						smperror.WithErrorStatusCode(500), smperror.WithErrorAmbit(ambitName),
+						smperror.WithStep(stepName), smperror.WithCode("500"),
+						smperror.WithErrorMessage("error selecting transformation"),
+						smperror.WithDescription(err.Error()))
 				}
 
 				err = wfc.Vars.Set(v.Name, val, v.GlobalScope, v.Ttl, v.DltHeader)
 				if err != nil {
 					log.Error().Err(err).Msg(semLogContext)
-					return 500, smperror.NewExecutableError(smperror.WithErrorStatusCode(500), smperror.WithErrorAmbit(ambitName), smperror.WithStep(stepName), smperror.WithCode("500"), smperror.WithErrorMessage("error selecting transformation"), smperror.WithDescription(err.Error()))
+					return 500, smperror.NewExecutableError(
+						smperror.WithErrorStatusCode(500), smperror.WithErrorAmbit(ambitName),
+						smperror.WithStep(stepName), smperror.WithCode("500"),
+						smperror.WithErrorMessage("error selecting transformation"),
+						smperror.WithDescription(err.Error()))
 				}
 			}
 		}
@@ -350,9 +362,16 @@ func (a *ScriptActivity) processResponseActions(
 		m, err := evaluator.InterpolateMany([]string{e.Code, e.Message, e.Description, step})
 		if err != nil {
 			log.Error().Err(err).Msgf("error resolving values %s, %s and %s", e.Code, e.Message, e.Description)
-			return 500, smperror.NewExecutableError(smperror.WithErrorStatusCode(500), smperror.WithErrorAmbit(ambit), smperror.WithStep(step), smperror.WithCode(e.Code), smperror.WithErrorMessage(e.Message), smperror.WithDescription(err.Error()))
+			return 500, smperror.NewExecutableError(
+				smperror.WithErrorStatusCode(500), smperror.WithErrorAmbit(ambit),
+				smperror.WithStep(step), smperror.WithCode(e.Code),
+				smperror.WithErrorMessage(e.Message),
+				smperror.WithDescription(err.Error()), smperror.WithCategory(e.ErrorLevel))
 		}
-		return statusCode, smperror.NewExecutableError(smperror.WithErrorStatusCode(statusCode), smperror.WithErrorAmbit(ambit), smperror.WithStep(m[3]), smperror.WithCode(m[0]), smperror.WithErrorMessage(m[1]), smperror.WithDescription(m[2]))
+		return statusCode, smperror.NewExecutableError(
+			smperror.WithErrorStatusCode(statusCode), smperror.WithErrorAmbit(ambit),
+			smperror.WithStep(m[3]), smperror.WithCode(m[0]),
+			smperror.WithErrorMessage(m[1]), smperror.WithDescription(m[2]), smperror.WithCategory(e.ErrorLevel))
 	}
 
 	return 0, nil

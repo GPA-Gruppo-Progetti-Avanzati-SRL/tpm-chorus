@@ -1,13 +1,14 @@
 package config
 
 import (
-	"github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-common/util/fileutil"
-	"github.com/rs/zerolog/log"
-	"gopkg.in/yaml.v3"
 	"os"
 	"path/filepath"
 	"strconv"
 	"time"
+
+	"github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-common/util/fileutil"
+	"github.com/rs/zerolog/log"
+	"gopkg.in/yaml.v3"
 )
 
 type NameValuePair struct {
@@ -45,11 +46,11 @@ type EndpointDefinition struct {
 	Path                                    string             `yaml:"Path,omitempty" json:"Path,omitempty" mapstructure:"Path,omitempty"`
 	Headers                                 []NameValuePair    `yaml:"headers,omitempty" json:"headers,omitempty" mapstructure:"headers,omitempty"`
 	QueryString                             []NameValuePair    `yaml:"query-string,omitempty" json:"query-string,omitempty" mapstructure:"query-string,omitempty"`
-	Body                                    PostData           `yaml:"body,omitempty" json:"body,omitempty" mapstructure:"body,omitempty"`
+	Body                                    PostData           `yaml:"body" json:"body" mapstructure:"body"`
 	OnResponseActions                       []OnResponseAction `yaml:"on-response,omitempty" json:"on-response,omitempty" mapstructure:"on-response,omitempty"`
 	IgnoreNonApplicationJsonResponseContent bool               `yaml:"ignore-non-json-response-body,omitempty" json:"ignore-non-json-response-body,omitempty" mapstructure:"ignore-non-json-response-body,omitempty"`
 	HttpClientOptions                       *HttpClientOptions `yaml:"http-client-opts,omitempty" json:"http-client-opts,omitempty" mapstructure:"http-client-opts,omitempty"`
-	CacheConfig                             CacheConfig        `yaml:"with-cache,omitempty" json:"with-cache,omitempty" mapstructure:"with-cache,omitempty"`
+	CacheConfig                             CacheConfig        `yaml:"with-cache" json:"with-cache" mapstructure:"with-cache"`
 }
 
 func (epd *EndpointDefinition) WriteToFile(folderName string, fileName string, writeOpts ...fileutil.WriteOption) error {

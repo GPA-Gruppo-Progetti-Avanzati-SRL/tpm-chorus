@@ -242,7 +242,8 @@ func produceNestedActivityErrorResponse(err error) (int, string, []byte) {
 	ok := errors.As(err, &exeErr)
 
 	if !ok {
-		exeErr = smperror.NewExecutableServerError(smperror.WithStep("not-applicable"), smperror.WithErrorAmbit("general"), smperror.WithErrorMessage(err.Error()))
+		exeErr = smperror.NewExecutableServerError(
+			smperror.WithStep("not-applicable"), smperror.WithErrorAmbit("general"), smperror.WithErrorMessage(err.Error()))
 	}
 
 	response, err := exeErr.ToJSON(nil)

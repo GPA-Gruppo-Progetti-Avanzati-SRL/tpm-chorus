@@ -374,9 +374,16 @@ func (a *TransformActivity) processResponseAction(wfc *wfcase.WfCase, activityNa
 		m, err := wfc.ResolveStrings(contextReference, []string{e.Code, e.Message, e.Description, step}, "", false)
 		if err != nil {
 			log.Error().Err(err).Msgf("error resolving values %s, %s and %s", e.Code, e.Message, e.Description)
-			return 500, smperror.NewExecutableError(smperror.WithErrorStatusCode(500), smperror.WithErrorAmbit(ambit), smperror.WithStep(step), smperror.WithCode(e.Code), smperror.WithErrorMessage(e.Message), smperror.WithDescription(err.Error()))
+			return 500, smperror.NewExecutableError(
+				smperror.WithErrorStatusCode(500), smperror.WithErrorAmbit(ambit),
+				smperror.WithStep(step), smperror.WithCode(e.Code),
+				smperror.WithErrorMessage(e.Message),
+				smperror.WithDescription(err.Error()), smperror.WithCategory(e.ErrorLevel))
 		}
-		return statusCode, smperror.NewExecutableError(smperror.WithErrorStatusCode(statusCode), smperror.WithErrorAmbit(ambit), smperror.WithStep(m[3]), smperror.WithCode(m[0]), smperror.WithErrorMessage(m[1]), smperror.WithDescription(m[2]))
+		return statusCode, smperror.NewExecutableError(
+			smperror.WithErrorStatusCode(statusCode), smperror.WithErrorAmbit(ambit),
+			smperror.WithStep(m[3]), smperror.WithCode(m[0]),
+			smperror.WithErrorMessage(m[1]), smperror.WithDescription(m[2]))
 	}
 
 	return 0, nil

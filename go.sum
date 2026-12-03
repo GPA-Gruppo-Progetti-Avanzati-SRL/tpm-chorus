@@ -6,10 +6,8 @@ github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-http-archive v0.1.28 h1:wyQ0o3ph
 github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-http-archive v0.1.28/go.mod h1:Q+LlVYt8qqLyBEgs2JPCBg0FyhVffoD77lGWyu98sHU=
 github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-http-client v0.1.29-RC1 h1:UYVbQ4+H/GL07ESwXiQ4HQPEzseYPBJJCVrkdyHaecY=
 github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-http-client v0.1.29-RC1/go.mod h1:YHNxTe/IRrpHRKMaWtNya/6tHWSrAuqed9OzSQxXKqY=
-github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-kafka-common v0.3.8 h1:zIJlvB4V5mp0b3GuOUvxrGqo/Bp6DvBrb+dszGLm1KE=
-github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-kafka-common v0.3.8/go.mod h1:LYyW1uiXoAYkYglPL/JNTpYGvaWdyuxM5s98TcIxMC4=
-github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-kafka-common v0.3.9 h1:qJLOtLKJOoIwZN9RdMsBA79NdbUEzXvjk8gVb8DBvo8=
-github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-kafka-common v0.3.9/go.mod h1:LYyW1uiXoAYkYglPL/JNTpYGvaWdyuxM5s98TcIxMC4=
+github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-kafka-common v0.3.10 h1:gzWkv8SYT0av1rbieNnBGy2LfvdYbC3qOIBwIA8ZaA8=
+github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-kafka-common v0.3.10/go.mod h1:LYyW1uiXoAYkYglPL/JNTpYGvaWdyuxM5s98TcIxMC4=
 github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-mongo-common v1.0.32 h1:hZs3iihiKW4DFOmprKsLbC74hX+0FI8xcHSIBLkrA3E=
 github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-mongo-common v1.0.32/go.mod h1:Bo0iS1FTcphd8Pn0iZcaOoXNOgHL1kVMRuA03yAS0Ks=
 github.com/PaesslerAG/gval v1.0.0/go.mod h1:y/nm5yEyTeX6av0OfKJNp9rBNj2XrGhAf5+v24IBN1I=
