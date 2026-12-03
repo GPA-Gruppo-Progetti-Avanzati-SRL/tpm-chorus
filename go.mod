@@ -7,7 +7,6 @@ require (
 	github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-common v0.2.4
 	github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-http-archive v0.1.28
 	github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-http-client v0.1.29-RC1
-	github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-kafka-common v0.3.10
 	github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-mongo-common v1.0.32
 	github.com/PaesslerAG/gval v1.2.4
 	github.com/PaesslerAG/jsonpath v0.1.1
@@ -27,6 +26,8 @@ require (
 	go.mongodb.org/mongo-driver/v2 v2.10.1
 	gopkg.in/yaml.v3 v3.0.1
 )
+
+require github.com/GPA-Gruppo-Progetti-Avanzati-SRL/tpm-kafka-common v0.3.10
 
 require (
 	github.com/beorn7/perks v1.0.1 // indirect
